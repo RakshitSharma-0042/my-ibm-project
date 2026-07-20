@@ -1,0 +1,372 @@
+{
+    "metadata": {
+        "version": "1.0",
+        "description": "Comprehensive Student AI Chatbot Data Sheet mapping out structural intents, schemas, and seed data.",
+        "generated_at": "2026-07-19"
+    },
+    "modules": {
+        "core_student_data_and_academics": {
+            "student_profile": {
+                "schema": {
+                    "student_id": "String (Primary Key / Roll Number)",
+                    "name": "String (Full Name)",
+                    "branch": "String (Department)",
+                    "semester": "Integer (Current Semester)",
+                    "section": "String (Class Division)",
+                    "attendance_pct": "Float (Current Attendance Percentage)",
+                    "min_attendance_required": "Float (Institutional Threshold)"
+                },
+                "seed_data": [
+                    {
+                        "student_id": "22CS042",
+                        "name": "Alex Morgan",
+                        "branch": "Computer Science & Engineering",
+                        "semester": 6,
+                        "section": "A",
+                        "attendance_pct": 84.5,
+                        "min_attendance_required": 75.0
+                    },
+                    {
+                        "student_id": "22EC015",
+                        "name": "Priya Sharma",
+                        "branch": "Electronics & Communication",
+                        "semester": 6,
+                        "section": "B",
+                        "attendance_pct": 72.3,
+                        "min_attendance_required": 75.0
+                    }
+                ]
+            },
+            "courses_and_syllabus": {
+                "schema": {
+                    "course_code": "String (Primary Key)",
+                    "course_name": "String",
+                    "credits": "Integer",
+                    "faculty_name": "String",
+                    "syllabus": {
+                        "unit_1": "Text",
+                        "unit_2": "Text",
+                        "unit_3": "Text"
+                    },
+                    "reference_books": "Array of Strings"
+                },
+                "seed_data": [
+                    {
+                        "course_code": "CS302",
+                        "course_name": "Database Management Systems",
+                        "credits": 4,
+                        "faculty_name": "Dr. Sarah Jenkins",
+                        "syllabus": {
+                            "unit_1": "Introduction to DBMS & ER Diagrams",
+                            "unit_2": "Relational Model, Relational Algebra & SQL",
+                            "unit_3": "Normalization (1NF, 2NF, 3NF, BCNF) and Transaction Management"
+                        },
+                        "reference_books": [
+                            "Database System Concepts by Silberschatz, Korth",
+                            "Fundamentals of Database Systems by Elmasri, Navathe"
+                        ]
+                    }
+                ]
+            },
+            "timetable_and_schedule": {
+                "schema": {
+                    "timetable_id": "String (Primary Key)",
+                    "section": "String",
+                    "day_of_week": "String",
+                    "time_slot": "String",
+                    "type": "String (Lecture / Lab)",
+                    "course_code": "String",
+                    "room_number": "String"
+                },
+                "seed_data": [
+                    {
+                        "timetable_id": "TT_CS_6A_MON1",
+                        "section": "A",
+                        "day_of_week": "Monday",
+                        "time_slot": "09:00 AM - 10:00 AM",
+                        "type": "Lecture",
+                        "course_code": "CS302",
+                        "room_number": "Block B, Room 302"
+                    },
+                    {
+                        "timetable_id": "TT_CS_6A_WED_LAB",
+                        "section": "A",
+                        "day_of_week": "Wednesday",
+                        "time_slot": "01:30 PM - 04:30 PM",
+                        "type": "Lab",
+                        "course_code": "CS302_LAB",
+                        "room_number": "Block B, Advanced Systems Lab 4"
+                    }
+                ]
+            }
+        },
+        "institutional_framework_and_admissions": {
+            "colleges_and_universities": {
+                "schema": {
+                    "college_id": "String (Primary Key)",
+                    "college_name": "String",
+                    "university_affiliation": "String",
+                    "location": "String",
+                    "ranking": "String",
+                    "courses_offered": "Array of Strings",
+                    "fees_annual_usd": "Integer",
+                    "website": "String"
+                },
+                "seed_data": [
+                    {
+                        "college_id": "COL_01",
+                        "college_name": "Alpha College of Engineering",
+                        "university_affiliation": "State Technical University",
+                        "location": "Austin, TX",
+                        "ranking": "NIRF #45 / Tier 1 Engineering Institute",
+                        "courses_offered": [
+                            "Computer Science",
+                            "Electronics",
+                            "Mechanical",
+                            "Civil"
+                        ],
+                        "fees_annual_usd": 8500,
+                        "website": "https://www.alphacollege.edu"
+                    }
+                ]
+            },
+            "admissions_and_eligibility": {
+                "schema": {
+                    "program_id": "String (Primary Key)",
+                    "eligibility_criteria": "Text",
+                    "entrance_exams": "Array of Strings",
+                    "required_documents": "Array of Strings",
+                    "fee_structure": {
+                        "tuition_fee_per_sem": "Integer",
+                        "development_fee_annual": "Integer",
+                        "examination_fee_per_sem": "Integer"
+                    }
+                },
+                "seed_data": [
+                    {
+                        "program_id": "BTECH_CS",
+                        "eligibility_criteria": "Minimum 60% aggregate in 10+2 / Higher Secondary with Physics, Chemistry, and Mathematics.",
+                        "entrance_exams": [
+                            "SAT",
+                            "State Engineering Entrance Exam (SEEE)"
+                        ],
+                        "required_documents": [
+                            "10th Marksheet",
+                            "12th Marksheet",
+                            "Entrance Score Card",
+                            "Identity Proof",
+                            "Migration Certificate"
+                        ],
+                        "fee_structure": {
+                            "tuition_fee_per_sem": 4250,
+                            "development_fee_annual": 800,
+                            "examination_fee_per_sem": 150
+                        }
+                    }
+                ]
+            }
+        },
+        "student_operations_and_logistics": {
+            "academic_calendar": {
+                "schema": {
+                    "event_id": "String (Primary Key)",
+                    "event_title": "String",
+                    "start_date": "Date String (YYYY-MM-DD)",
+                    "end_date": "Date String (YYYY-MM-DD)",
+                    "category": "String (Term Start / Exam / Holiday / Fest)"
+                },
+                "seed_data": [
+                    {
+                        "event_id": "CAL_2026_01",
+                        "event_title": "Commencement of 6th Semester",
+                        "start_date": "2026-08-03",
+                        "end_date": "2026-08-03",
+                        "category": "Term Start"
+                    },
+                    {
+                        "event_id": "CAL_2026_02",
+                        "event_title": "Mid-Term Examinations",
+                        "start_date": "2026-10-12",
+                        "end_date": "2026-10-17",
+                        "category": "Exam"
+                    },
+                    {
+                        "event_id": "CAL_2026_03",
+                        "event_title": "Winter Break & Holidays",
+                        "start_date": "2026-12-20",
+                        "end_date": "2027-01-03",
+                        "category": "Holiday"
+                    }
+                ]
+            },
+            "scholarships": {
+                "schema": {
+                    "scholarship_id": "String (Primary Key)",
+                    "name": "String",
+                    "eligibility": "Text",
+                    "amount_usd": "Integer",
+                    "last_date": "Date String (YYYY-MM-DD)",
+                    "required_documents": "Array of Strings"
+                },
+                "seed_data": [
+                    {
+                        "scholarship_id": "SCH_MERIT_01",
+                        "name": "Merit-Cum-Means Scholarship",
+                        "eligibility": "CGPA greater than 8.5 AND annual family household income less than $50,000.",
+                        "amount_usd": 2000,
+                        "last_date": "2026-09-30",
+                        "required_documents": [
+                            "Income Certificate",
+                            "Previous Academic Year Transcripts",
+                            "Declaration Form"
+                        ]
+                    }
+                ]
+            },
+            "infrastructure_logistics": {
+                "library": {
+                    "total_books_available": 45000,
+                    "timings": "08:00 AM - 08:00 PM (Mon-Sat)",
+                    "rules": [
+                        "Maximum of 3 books can be issued simultaneously per student.",
+                        "Standard loan duration is 14 days.",
+                        "Late return fine: $1 per book per day."
+                    ]
+                },
+                "hostel": {
+                    "fees_per_sem_usd": 1200,
+                    "facilities": [
+                        "High-Speed Wi-Fi",
+                        "Gymnasium",
+                        "24/7 Laundry",
+                        "Veg & Non-Veg Mess Plan"
+                    ],
+                    "rules": [
+                        "Curfew is strictly enforced at 09:30 PM.",
+                        "No external guests are permitted overnight without warden clearance."
+                    ]
+                },
+                "transport": {
+                    "fees_annual_usd": 400,
+                    "bus_routes": [
+                        {
+                            "route_number": 4,
+                            "coverage": "Downtown Hub to Campus via North Avenue & Metro Line",
+                            "morning_pickup": "07:42 AM",
+                            "evening_departure": "04:45 PM"
+                        }
+                    ]
+                }
+            }
+        },
+        "career_guidance_and_engagement": {
+            "placements_and_internships": {
+                "schema": {
+                    "career_id": "String (Primary Key)",
+                    "type": "String (Full-Time / Internship)",
+                    "company_name": "String",
+                    "compensation": "String",
+                    "duration_months": "Integer (Null for Full-Time)",
+                    "eligibility_criteria": "Text",
+                    "application_process": "Text"
+                },
+                "seed_data": [
+                    {
+                        "career_id": "PLC_2026_GOOG",
+                        "type": "Full-Time",
+                        "company_name": "Google",
+                        "compensation": "$120,000 / annum",
+                        "duration_months": null,
+                        "eligibility_criteria": "CS, IT, and Software Engineering branches only. Minimum CGPA of 8.0, no active backlogs.",
+                        "application_process": "Resume screening followed by an Online Coding Assessment and 3 rounds of Technical Interviews."
+                    },
+                    {
+                        "career_id": "INT_2026_MSFT",
+                        "type": "Internship",
+                        "company_name": "Microsoft",
+                        "compensation": "$1,500 / month",
+                        "duration_months": 3,
+                        "eligibility_criteria": "Open to 3rd year / 6th semester engineering students with solid foundations in Data Structures & Algorithms.",
+                        "application_process": "Submit application via Placement Cell portal, clear the hacker-rank round, followed by system design interviews."
+                    }
+                ]
+            },
+            "clubs_and_campus_life": {
+                "schema": {
+                    "entity_id": "String (Primary Key)",
+                    "entity_name": "String",
+                    "type": "String (Club / Fest / Workshop)",
+                    "description": "Text",
+                    "contact_person": "String"
+                },
+                "seed_data": [
+                    {
+                        "entity_id": "CLUB_ROBO",
+                        "entity_name": "Robotics Club",
+                        "type": "Club",
+                        "description": "Hands-on engineering focusing on drone building, autonomous navigation, and micro-controllers.",
+                        "contact_person": "Prof. Marcus Vance"
+                    },
+                    {
+                        "entity_id": "FEST_TECH_2026",
+                        "entity_name": "Hack-A-Thon & TechFest 2026",
+                        "type": "Fest",
+                        "description": "Annual national level coding and presentation festival bringing tech enthusiasts together.",
+                        "contact_person": "Student Council President"
+                    }
+                ]
+            },
+            "career_guidance_assets": {
+                "resume_tips": [
+                    "Keep layout strictly to 1 page for undergraduate positions.",
+                    "Lead bullet points with active verbs (e.g., Developed, Accelerated, Engineered).",
+                    "Quantify your project outcomes using metrics (e.g., Optimized run-time by 20%)."
+                ],
+                "skill_roadmap": {
+                    "software_engineering": [
+                        "Data Structures & Algorithms",
+                        "System Design Basics",
+                        "Cloud Practitioner (AWS/GCP)",
+                        "CI/CD Foundations"
+                    ]
+                }
+            }
+        },
+        "knowledge_base_and_directory": {
+            "faqs": [
+                {
+                    "faq_id": "FAQ_01",
+                    "intent": "leave_application_process",
+                    "question": "How do I apply for official leave?",
+                    "answer": "Draft a formal application form, attach valid medical or official proofs, get it verified by your class tutor, and submit it to the HOD office within 3 days of resuming."
+                },
+                {
+                    "faq_id": "FAQ_02",
+                    "intent": "college_timings",
+                    "question": "What are the active operating campus hours?",
+                    "answer": "The main campus instructions run from 08:30 AM to 04:00 PM, Monday through Friday. Sub-facilities like the library remain open extended hours."
+                }
+            ],
+            "contacts_directory": [
+                {
+                    "role_department": "HOD - Computer Science",
+                    "contact_person": "Dr. Raymond Holt",
+                    "email": "hod.cs@institution.edu",
+                    "phone_extension": "Ext 401"
+                },
+                {
+                    "role_department": "Scholarship Cell Coordinator",
+                    "contact_person": "Administrative Office",
+                    "email": "scholarships@institution.edu",
+                    "phone_extension": "Ext 102"
+                },
+                {
+                    "role_department": "Placement Officer",
+                    "contact_person": "Ms. Clara Oswald",
+                    "email": "placements@institution.edu",
+                    "phone_extension": "Ext 550"
+                }
+            ]
+        }
+    }
+}

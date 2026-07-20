@@ -1,0 +1,151 @@
+:root {
+    --glass-accent: rgba(255, 255, 255, 0.12);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.25);
+    
+    /* Dynamic Theme Enclaves */
+    --canvas-bg: linear-gradient(135deg, #0f172a 0%, #1e1e38 50%, #311042 100%);
+    --surface-glass: rgba(15, 23, 42, 0.55);
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --brand-glow: #818cf8;
+    --bubble-user: rgba(99, 102, 241, 0.45);
+    --bubble-bot: rgba(30, 41, 59, 0.7);
+}
+
+[data-theme="light"] {
+    --canvas-bg: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 50%, #dbeafe 100%);
+    --surface-glass: rgba(255, 255, 255, 0.65);
+    --text-primary: #0f172a;
+    --text-muted: #475569;
+    --brand-glow: #4f46e5;
+    --bubble-user: rgba(79, 70, 229, 0.85);
+    --bubble-bot: rgba(255, 255, 255, 0.85);
+}
+
+body {
+    background: var(--canvas-bg);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    transition: background 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card {
+    background: var(--surface-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--card-shadow);
+    border-radius: 16px;
+}
+
+.glass-nav {
+    background: rgba(15, 23, 42, 0.3);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+/* Chat Module Layout Styles */
+.chat-window {
+    height: calc(100vh - 120px);
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-stream-area {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.bubble {
+    max-width: 75%;
+    padding: 14px 20px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+    position: relative;
+    animation: bubbleMount 0.3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.bubble-student {
+    background: var(--bubble-user);
+    color: #ffffff;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+.bubble-ai {
+    background: var(--bubble-bot);
+    color: var(--text-primary);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    border: 1px solid var(--glass-border);
+}
+
+/* Typographic Animations */
+.typing-pulse {
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+    padding: 10px 15px;
+}
+
+.pulse-dot {
+    width: 7px;
+    height: 7px;
+    background-color: var(--brand-glow);
+    border-radius: 50%;
+    animation: pulseBounce 1.4s infinite ease-in-out both;
+}
+.pulse-dot:nth-child(2) { animation-delay: 0.2s; }
+.pulse-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bubbleMount {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseBounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1.0); }
+}/* 1. Make all links and stats bright and readable by default */
+a, .stat-card, .stats-container {
+    color: #38bdf8 !important; /* Bright sky blue */
+    text-decoration: none;
+}
+
+/* 2. Keep your buttons styled with white text and purple backgrounds */
+a[href*="chatbot"], 
+a[href*="dashboard"], 
+a[href*="index"],
+.btn, 
+[class*="btn"] {
+    display: inline-block;
+    background-color: #4f46e5 !important; /* Purple button color */
+    color: #ffffff !important; /* White text */
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    margin-top: 10px;
+    transition: background-color 0.2s ease;
+}
+
+/* Button hover effect */
+a[href*="chatbot"]:hover, 
+a[href*="dashboard"]:hover, 
+.btn:hover {
+    background-color: #4338ca !important; /* Darker purple on hover */
+}/* Force the stat numbers and text to be bright and visible */
+.stats-container, 
+.stat-card, 
+.stats-grid {
+    color: #ffffff !important; /* Bright White */
+    font-weight: bold !important;
+}
+
+/* Specifically brighten the numbers if they are links */
+.stats-container a {
+    color: #38bdf8 !important; /* Sky Blue for the numbers */
+}
